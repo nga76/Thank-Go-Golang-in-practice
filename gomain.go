@@ -2,20 +2,21 @@ package main
 
 import (
 	"fmt"
-	"time"
 )
 
 func main() {
-	// считываем временной отрезок из os.Stdin
-	// гарантируется, что значение корректное
-	// не меняйте этот блок
-	var s string
-	fmt.Scan(&s)
-	d, _ := time.ParseDuration(s)
+	var source string
+	var times int
+	// гарантируется, что значения корректные
+	fmt.Scan(&source, &times)
 
-	// выведите исходное значение (s)
-	// и количество минут в нем
-	// в формате "исходное = X min"
-	// используйте метод .Minutes() объекта d
-	fmt.Printf("%s = %.0f min", s, d.Minutes())
+	// возьмите строку `source` и повторите ее `times` раз
+	// запишите результат в `result`
+	// ...
+	result := ""
+	for range times {
+		result += source
+	}
+
+	fmt.Println(result)
 }
