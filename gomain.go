@@ -1,48 +1,40 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
-	"sort"
+	"os"
+	"strings"
+	"unicode"
 )
 
 func main() {
-	var (
-		number, digit int
-	)
-
-	fmt.Scanf("%d", &number)
-
-	// Посчитайте, сколько раз каждая цифра встречается
-	// в числе `number`. Запишите результат в карту `counter`,
-	// где ключом является цифра числа, а значением -
-	// сколько раз она встречается
-	counter := make(map[int]int)
+	phrase := readString()
+	abbr := ""
+	// 1. Разбейте фразу на слова, используя `strings.Fields()`
+	// 2. Возьмите первую букву каждого слова и приведите
+	//    ее к верхнему регистру через `unicode.ToUpper()`
+	// 3. Если слово начинается не с буквы, игнорируйте его
+	//    проверяйте через `unicode.IsLetter()`
+	// 4. Составьте слово из получившихся букв и запишите его
+	//    в переменную `abbr`
 	// ...
-	for number > 0 {
-		digit = number % 10
-		counter[digit]++
-		number = number / 10
+	for _, word := range strings.Fields(phrase) {
+		if unicode.IsLetter(unicode.ToUpper([]rune(word)[0])) {
+			abbr += string(unicode.ToUpper([]rune(word)[0]))
+		}
 	}
-	printCounter(counter)
+
+	fmt.Println(string(abbr))
 }
 
 // ┌─────────────────────────────────┐
 // │ не меняйте код ниже этой строки │
 // └─────────────────────────────────┘
 
-// printCounter печатает карту в формате
-// key1:val1 key2:val2 ... keyN:valN
-func printCounter(counter map[int]int) {
-	digits := make([]int, 0)
-	for d := range counter {
-		digits = append(digits, d)
-	}
-	sort.Ints(digits)
-	for idx, digit := range digits {
-		fmt.Printf("%d:%d", digit, counter[digit])
-		if idx < len(digits)-1 {
-			fmt.Print(" ")
-		}
-	}
-	fmt.Print("\n")
+// readString читает строку из `os.Stdin` и возвращает ее
+func readString() string {
+	rdr := bufio.NewReader(os.Stdin)
+	str, _ := rdr.ReadString('\n')
+	return str
 }
