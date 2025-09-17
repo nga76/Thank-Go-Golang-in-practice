@@ -7,8 +7,7 @@ import (
 
 func main() {
 	var (
-		number, digit, count int
-		ok                   bool
+		number, digit int
 	)
 
 	fmt.Scanf("%d", &number)
@@ -21,12 +20,7 @@ func main() {
 	// ...
 	for number > 0 {
 		digit = number % 10
-		count, ok = counter[digit]
-		if ok == false {
-			count = 0
-		}
-		count++
-		counter[digit] = count
+		counter[digit]++
 		number = number / 10
 	}
 	printCounter(counter)
