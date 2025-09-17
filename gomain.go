@@ -5,18 +5,23 @@ import (
 )
 
 func main() {
-	var source string
-	var times int
-	// гарантируется, что значения корректные
-	fmt.Scan(&source, &times)
+	var code, lang string
+	fmt.Scan(&code)
 
-	// возьмите строку `source` и повторите ее `times` раз
-	// запишите результат в `result`
+	// определите полное название языка по его коду
+	// и запишите его в переменную `lang`
 	// ...
-	result := ""
-	for range times {
-		result += source
+	switch code {
+	case "en":
+		lang = "English"
+	case "fr":
+		lang = "French"
+	case "ru":
+		fallthrough
+	case "rus":
+		lang = "Russian"
+	default:
+		lang = "Unknown"
 	}
-
-	fmt.Println(result)
+	fmt.Println(lang)
 }
