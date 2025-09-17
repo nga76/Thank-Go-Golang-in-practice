@@ -4,13 +4,11 @@ import (
 	"bufio"
 	"fmt"
 	"os"
-	"strings"
 	"unicode"
 )
 
 func main() {
 	phrase := readString()
-	abbr := ""
 	// 1. Разбейте фразу на слова, используя `strings.Fields()`
 	// 2. Возьмите первую букву каждого слова и приведите
 	//    ее к верхнему регистру через `unicode.ToUpper()`
@@ -19,10 +17,20 @@ func main() {
 	// 4. Составьте слово из получившихся букв и запишите его
 	//    в переменную `abbr`
 	// ...
-	for _, word := range strings.Fields(phrase) {
-		if unicode.IsLetter(unicode.ToUpper([]rune(word)[0])) {
-			abbr += string(unicode.ToUpper([]rune(word)[0]))
+	// будущая аббревиатура
+	var abbr []rune
+	for _, word := range words {
+		// возьмите первую букву каждого слова
+		letter := []rune(word)[0]
+
+		// если слово начинается не с буквы, игнорируйте его
+		if !unicode.IsLetter(letter) {
+			continue
 		}
+
+		// приведите первую букву к верхнему регистру
+		// cоставьте слово из получившихся букв
+		abbr = append(abbr, unicode.ToUpper(letter))
 	}
 
 	fmt.Println(string(abbr))
