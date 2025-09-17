@@ -5,23 +5,14 @@ import (
 )
 
 func main() {
-	var code, lang string
-	fmt.Scan(&code)
+	var text string
+	var width int
+	fmt.Scan(&text, &width)
 
-	// определите полное название языка по его коду
-	// и запишите его в переменную `lang`
-	// ...
-	switch code {
-	case "en":
-		lang = "English"
-	case "fr":
-		lang = "French"
-	case "ru":
-		fallthrough
-	case "rus":
-		lang = "Russian"
-	default:
-		lang = "Unknown"
+	res := text
+	if len(text) > width {
+		res = text[:width] + "..."
 	}
-	fmt.Println(lang)
+
+	fmt.Println(res)
 }
